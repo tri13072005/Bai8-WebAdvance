@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ki Car</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<style>
+    :root {
+        --primary-color: #2c3e50;
+        --secondary-color: #3498db;
+        --accent-color: #e74c3c;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        padding: 40px;
+        background-color: #f5f6fa;
+        margin: 0;
+    }
+
+    h1 {
+        text-align: center;
+        color: var(--primary-color);
+        font-size: 2.5em;
+        margin-bottom: 40px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 15px;
+        margin-top: 20px;
+        background: transparent;
+    }
+
+    th {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 15px;
+        text-align: center;
+        text-transform: uppercase;
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+    td {
+        background-color: white;
+        padding: 20px;
+        text-align: center;
+        border: none;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    tr:hover td {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+    }
+
+    img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 8px;
+        transition: transform 0.3s ease;
+    }
+
+    img:hover {
+        transform: scale(1.1);
+    }
+
+    .price {
+        color: var(--accent-color);
+        font-weight: 600;
+        font-size: 1.1em;
+    }
+
+    .product-name {
+        color: var(--primary-color);
+        font-weight: 500;
+    }
+
+    .top-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        gap: 20px;
+    }
+
+    .search-box {
+        display: flex;
+        gap: 10px;
+        flex: 1;
+        max-width: 500px;
+    }
+
+    .search-box input {
+        flex: 1;
+        padding: 12px;
+        border: 2px solid #e0e0e0;
+        border-radius: 5px;
+        font-size: 16px;
+        transition: border-color 0.3s ease;
+    }
+
+    .search-box input:focus {
+        border-color: var(--secondary-color);
+        outline: none;
+    }
+
+    .search-button {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 500;
+        transition: background-color 0.3s ease;
+    }
+
+    .search-button:hover {
+        background-color: #34495e;
+    }
+
+    .add-button {
+        background-color: var(--secondary-color);
+        color: white;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 500;
+        transition: background-color 0.3s ease;
+        white-space: nowrap;
+    }
+
+    .add-button:hover {
+        background-color: #2980b9;
+    }
+    
+    @media (max-width: 768px) {
+        .top-controls {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        
+        .search-box {
+            max-width: 100%;
+        }
+    }
+
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal.active {
+        display: flex;
+    }
+
+    .modal-content {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--primary-color);
+        font-weight: 500;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+
+    .modal-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .modal-buttons button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: background-color 0.3s ease;
+    }
+
+    .save-button {
+        background-color: var(--secondary-color);
+        color: white;
+    }
+
+    .save-button:hover {
+        background-color: #2980b9;
+    }
+
+    .cancel-button {
+        background-color: #95a5a6;
+        color: white;
+    }
+
+    .cancel-button:hover {
+        background-color: #7f8c8d;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .edit-button, .delete-button {
+        padding: 6px 12px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: all 0.3s ease;
+    }
+
+    .edit-button {
+        background-color: #f39c12;
+        color: white;
+    }
+
+    .edit-button:hover {
+        background-color: #d68910;
+    }
+
+    .delete-button {
+        background-color: #e74c3c;
+        color: white;
+    }
+
+    .delete-button:hover {
+        background-color: #c0392b;
+    }
+
+    @media (max-width: 768px) {
+        body {
+            padding: 20px;
+        }
+
+        table {
+            display: block;
+            overflow-x: auto;
+        }
+
+        th, td {
+            padding: 10px;
+        }
+
+        img {
+            width: 80px;
+            height: 80px;
+        }
+    }
+</style>
+<body>
+    <h1>Ki Car</h1>
+    <div class="top-controls">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search products by name...">
+            <button class="search-button" onclick="searchProducts()">
+                Search
+            </button>
+        </div>
+        <button class="add-button" onclick="openAddForm()">Add New Product</button>
+    </div>
+    
+    <div class="modal" id="addProductModal">
+        <div class="modal-content">
+            <h2>Add New Product</h2>
+            <form id="addProductForm">
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label for="productImage">Image URL</label>
+                    <input type="url" id="productImage" required>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Price ($)</label>
+                    <input type="number" id="productPrice" required min="0">
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="cancel-button" onclick="closeAddForm()">Cancel</button>
+                    <button type="submit" class="save-button">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="editProductModal">
+        <div class="modal-content">
+            <h2>Edit Product</h2>
+            <form id="editProductForm">
+                <input type="hidden" id="editProductId">
+                <div class="form-group">
+                    <label for="editProductName">Product Name</label>
+                    <input type="text" id="editProductName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editProductImage">Image URL</label>
+                    <input type="url" id="editProductImage" required>
+                </div>
+                <div class="form-group">
+                    <label for="editProductPrice">Price ($)</label>
+                    <input type="number" id="editProductPrice" required min="0">
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="cancel-button" onclick="closeEditForm()">Cancel</button>
+                    <button type="submit" class="save-button">Update Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <table>
+        <thread>
+            <tr>
+                <th>ID</th>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Actions</th>
+            </tr>
+        </thread>
+        <tbody id = "ProductTable">
+
+        </tbody>
+    </table>
+    <script src = "Product.js"></script>
+</body>
+</html>
